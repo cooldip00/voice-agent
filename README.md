@@ -109,9 +109,10 @@ bank rows and the transcript in code:
 | interrupts | cuts the bot off mid-sentence | promise; bot stops in < 1 s | 3 / 3 |
 | silence | goes quiet for 20 s | bot asks "Are you still there?" within 12 s | 3 / 3 |
 
-Every scenario also checks that there were no threats and no debt talk before verification. The first run passed
-14 / 27. Four early failures were bugs in the bench itself. The rest were the LLM not ending a call whose business
-was done, which is what moved into code.
+Every scenario also checks that there were no threats and no debt talk before verification. Mistakes in the
+bench itself were fixed first; then the first full run passed 14 / 27. All 13 failures were the bot's: 7 calls went
+on after their business was done, 3 never escalated a hardship case, and 3 said nothing when the caller went quiet.
+All three moved into code.
 
 The hardship closing line takes 1.7 s, not 1.3 s. That's on purpose: code waits 0.8 s for the caller to finish, so
 the bot doesn't talk over "I can only pay 500 this week". Without that wait, the 500 never reached the person
